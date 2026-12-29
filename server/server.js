@@ -24,6 +24,15 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use((req, res, next) => {
+  console.log("Request URL:", req.url);
+  console.log("Content-Type:", req.headers["content-type"]);
+  console.log("Request Body:", req.body);
+  next();
+});
+
 
 // API Routes
 app.use("/api/auth", authRoutes);
